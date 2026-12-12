@@ -1,0 +1,26 @@
+<body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById("c");
+const ctx = c.getContext("2d");
+c.width = innerWidth; c.height = innerHeight;
+const chars = "アイウエオカキク01<>/{}";
+const size = 16;
+const drops = Array(c.width / size | 0).fill(1);
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = "#0f0";
+  ctx.font = size + "px monospace";
+  drops.forEach((y, i) => {
+    const t = chars[Math.random() * chars.length | 0];
+    ctx.fillText(t, i * size, y * size);
+    if (y * size > c.height && Math.random() > 0.97)
+      drops[i] = 0;
+    drops[i]++;
+  });
+}
+setInterval(draw, 33);
+</script>
+</body>
