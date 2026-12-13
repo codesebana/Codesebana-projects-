@@ -1,0 +1,142 @@
+<body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById("c");
+const x = c.getContext("2d");
+c.width = innerWidth;
+c.height = innerHeight;
+const W = c.width, H = c.height, k = H / 1920;
+const gifts = [
+  "#ff3d5a",
+  "#ffd54a",
+  "#00e5a0",
+  "#5ab0ff"
+];
+
+function dot(px, py, r, color) {
+  x.fillStyle = color;
+  x.beginPath();
+  x.arc(px, py, r, 0, 7);
+  x.fill();
+}
+
+function deer(dx, t, lead) {
+  const leg = Math.sin(t * 9 + dx) * 14;
+  x.strokeStyle = "#6b4226";
+  x.lineWidth = 7;
+  x.beginPath();
+  x.moveTo(dx - 25, 20);
+  x.lineTo(dx - 25 + leg, 60);
+  x.moveTo(dx + 25, 20);
+  x.lineTo(dx + 25 - leg, 60);
+  x.moveTo(dx + 42, -26);
+  x.lineTo(dx + 36, -52);
+  x.moveTo(dx + 50, -26);
+  x.lineTo(dx + 58, -52);
+  x.stroke();
+  x.fillStyle = "#8a5a33";
+  x.beginPath();
+  x.ellipse(dx, 10, 40, 22, 0, 0, 7);
+  x.fill();
+  dot(dx + 45, -14, 15, "#8a5a33");
+  const glow = 8 + Math.sin(t * 8) * 2;
+  const nose = lead ? "#ff2a2a" : "#3a2412";
+  dot(dx + 59, -10, lead ? glow : 5, nose);
+}
+
+function sleigh() {
+  dot(-100, -40, 32, "#7a4b24");
+  x.fillStyle = "#d62839";
+  x.beginPath();
+  x.moveTo(-100, -20);
+  x.quadraticCurveTo(-90, 60, 20, 60);
+  x.lineTo(110, 60);
+  x.quadraticCurveTo(140, 0, 120, -30);
+  x.fill();
+  x.strokeStyle = "#ffd54a";
+  x.lineWidth = 8;
+  x.beginPath();
+  x.moveTo(-110, 80);
+  x.lineTo(110, 80);
+  x.quadraticCurveTo(150, 80, 150, 40);
+  x.stroke();
+  dot(-30, -45, 36, "#b3202f");
+  dot(-30, -95, 22, "#ffd9b3");
+  dot(-30, -76, 17, "#fff");
+  x.fillStyle = "#d62839";
+  x.beginPath();
+  x.moveTo(-52, -108);
+  x.lineTo(-30, -152);
+  x.lineTo(-8, -108);
+  x.fill();
+}
+
+function draw(t) {
+  t /= 1000;
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#050a24");
+  g.addColorStop(1, "#3b1a5e");
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+  x.save();
+  x.scale(k, k);
+  x.translate((W / k - 1080) / 2, 0);
+  for (let i = 0; i < 70; i++) {
+    const a = 0.5 + 0.5 * Math.sin(t * 2 + i);
+    const px = i * 137 % 1080, py = i * 89 % 1100;
+    const col = "rgba(255,255,255," + a + ")";
+    dot(px, py, 1 + i % 3, col);
+  }
+  x.shadowColor = "#fff6c8";
+  x.shadowBlur = 80;
+  dot(880, 190, 85, "#fff6d8");
+  x.shadowBlur = 0;
+  const sx = (t * 160 + 700) % 1400 - 500;
+  const sy = 760 + Math.sin(t * 2) * 70;
+  for (let i = 0; i < 7; i++) {
+    const gx = sx - 200 - i * 75;
+    const gy = sy + 90 + i * i * 9;
+    x.globalAlpha = 1 - i / 8;
+    x.fillStyle = gifts[i % 4];
+    x.fillRect(gx, gy, 34, 34);
+    x.fillStyle = "#fff";
+    x.fillRect(gx + 14, gy, 6, 34);
+  }
+  x.globalAlpha = 1;
+  x.save();
+  x.translate(sx, sy);
+  sleigh();
+  for (let j = 0; j < 3; j++) {
+    deer(240 + j * 130, t, j == 2);
+  }
+  x.restore();
+  for (let i = 0; i < 6; i++) {
+    const hx = i * 190 - 20, hh = 160 + i % 3 * 50;
+    x.fillStyle = "#120a2e";
+    x.fillRect(hx, 1500 - hh, 150, hh + 420);
+    x.beginPath();
+    x.moveTo(hx - 15, 1500 - hh);
+    x.lineTo(hx + 75, 1420 - hh);
+    x.lineTo(hx + 165, 1500 - hh);
+    x.fill();
+    x.fillStyle = "#ffd54a";
+    x.fillRect(hx + 45, 1530 - hh, 60, 50);
+  }
+  x.fillStyle = "#dfe8ff";
+  x.fillRect(0, 1640, 1080, 300);
+  x.fillStyle = "#ffd54a";
+  x.font = "bold 150px sans-serif";
+  x.textAlign = "center";
+  x.fillText("Ho Ho Ho!", 540, 420);
+  x.fillStyle = "#fff";
+  x.font = "bold 70px sans-serif";
+  x.fillText("Merry Christmas", 540, 510);
+  x.restore();
+}
+const loop = t => {
+  draw(t);
+  requestAnimationFrame(loop);
+};
+loop(0);
+</script>
+</body>
