@@ -1,0 +1,79 @@
+<body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById("c");
+const x = c.getContext("2d");
+c.width = innerWidth;
+c.height = innerHeight;
+const W = c.width, H = c.height, k = H / 1920;
+const snow = Array.from({length: 140}, (_, i) => ({
+  x: i * 97 % W,
+  y: i * 53 % H,
+  r: 2 + i % 4,
+  v: 30 + i % 40
+}));
+
+function draw(t) {
+  t /= 1000;
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#050a24");
+  g.addColorStop(1, "#1b2a5a");
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+  x.fillStyle = "#fff";
+  snow.forEach(s => {
+    const px = (s.x + Math.sin(t + s.v) * 20) % W;
+    const py = (s.y + s.v * t * 3) % H;
+    x.beginPath();
+    x.arc(px, py, s.r, 0, 7);
+    x.fill();
+  });
+  x.save();
+  x.translate(W / 2, 0);
+  x.scale(k, k);
+  x.fillStyle = "#5b3a1e";
+  x.fillRect(-45, 1180, 90, 110);
+  for (let i = 0; i < 4; i++) {
+    const w = 330 - i * 60, y = 576 + i * 140;
+    x.fillStyle = "hsl(145,60%," + (16 + i * 4) + "%)";
+    x.beginPath();
+    x.moveTo(0, y);
+    x.lineTo(w, y + 190);
+    x.lineTo(-w, y + 190);
+    x.fill();
+    for (let j = 0; j < 7; j++) {
+      const l = 65 + 25 * Math.sin(t * 4 + j + i);
+      const h = j * 50 + i * 30;
+      x.fillStyle = "hsl(" + h + ",100%," + l + "%)";
+      const lx = (j - 3) * w / 4.2;
+      const ly = y + 150 + Math.sin(j * 2 + i) * 20;
+      x.beginPath();
+      x.arc(lx, ly, 14, 0, 7);
+      x.fill();
+    }
+  }
+  x.shadowColor = "#ffd54a";
+  x.shadowBlur = 50 + 25 * Math.sin(t * 3);
+  x.fillStyle = "#ffd54a";
+  x.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 30 : 70, a = i * 0.628;
+    x.lineTo(Math.sin(a) * r, 540 - Math.cos(a) * r);
+  }
+  x.fill();
+  x.shadowBlur = 0;
+  x.fillStyle = "#fff";
+  x.font = "bold 120px sans-serif";
+  x.textAlign = "center";
+  x.fillText("Merry Christmas", 0, 380);
+  x.restore();
+  x.fillStyle = "#c9d6f2";
+  x.fillRect(0, H * 0.67, W, H);
+}
+const loop = t => {
+  draw(t);
+  requestAnimationFrame(loop);
+};
+loop(0);
+</script>
+</body>
