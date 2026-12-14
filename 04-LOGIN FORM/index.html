@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 75% 60%, #2a0b14, #07060b 60%);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .wrap {
+      position: relative;
+      width: 560px;
+      height: 345px;
+      display: grid;
+      grid-template-columns: 1fr 250px;
+      gap: 30px;
+      align-items: end;
+    }
+
+    .word {
+      position: absolute;
+      top: -12px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 170px;
+      line-height: 1;
+      letter-spacing: 22px;
+      text-indent: 22px;
+      color: transparent;
+      -webkit-text-stroke: 2px #ff3b4a;
+    }
+
+    .hero { position: relative; padding-bottom: 14px; }
+    .hi { font-family: 'Caveat', cursive; font-size: 34px; }
+    h1 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 62px;
+      line-height: 1;
+      font-weight: 400;
+    }
+    h1 span { display: inline-block; background: #ff3b4a; padding: 4px 10px 0; }
+    .sub { margin-top: 10px; font-size: 13px; color: #a9a4b8; }
+
+    .card {
+      position: relative;
+      padding: 18px;
+      background: #13111b;
+      border: 1px solid #332e42;
+      border-top: 3px solid #ff3b4a;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #b9b4c9;
+    }
+    input {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border: 1px solid #3a3550;
+      border-radius: 8px;
+      background: #0a0910;
+      color: white;
+      font-size: 13px;
+    }
+    input:focus { outline: none; border-color: #ff3b4a; box-shadow: 0 0 0 3px #ff3b4a44; }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #ff3b4a, #ff6a3d);
+      box-shadow: 0 8px 24px #ff3b4a66;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.12); }
+    .links { margin-top: 12px; display: flex; justify-content: space-between; font-size: 11px; }
+    .links a { color: #ff7b86; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .wrap { width: 90%; max-width: 320px; height: auto; display: block; }
+      .word { position: static; font-size: 96px; letter-spacing: 10px; text-indent: 10px; }
+      .hero { margin: 8px 0 18px; }
+      h1 { font-size: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="word" aria-hidden="true">LOGIN</div>
+
+    <section class="hero">
+      <p class="hi">Hello,</p>
+      <h1>WELCOME<br><span>BACK.</span></h1>
+      <p class="sub">Apne account me login karo</p>
+    </section>
+
+    <form class="card">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Password" required>
+
+      <button type="submit">Login &rarr;</button>
+
+      <div class="links">
+        <a href="#">Forgot password?</a>
+        <a href="#">Sign up</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
